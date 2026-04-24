@@ -26,7 +26,7 @@ unordered_map<string, vector<Variable>> var_stacks;
 vector<ScopeLayer> scopes;
 
 void print_invalid() {
-    cout << "Invalid operation\n";
+    cout << "Invalid operation" << endl;
 }
 
 bool is_declared_in_current_scope(const string& name) {
@@ -46,7 +46,8 @@ string read_quoted_string() {
     string val;
     char c;
     while (cin.get(c) && c != '"');
-    while (cin.get(c) && c != '"') {
+    while (cin.get(c)) {
+        if (c == '"') break;
         val += c;
     }
     return val;
